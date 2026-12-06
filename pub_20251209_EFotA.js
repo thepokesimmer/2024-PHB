@@ -476,7 +476,7 @@ legacyClassRefactor("artificer", {
             minlevel: 20,
             description: desc([
                 "Cheat Death. As a free action when I'm reduced to 0 HP, I can disintegrate any number of Uncommon or Rare Replicated Magic Items to instead drop to a number of HP equal to 20 times the number of disintegrate magic items.",
-                "Magical Guidance. When I finish a Long Rest, I regain all expended uses of my Flash of Genius, if I have Attunement to at least one magic item.",
+                "Magical Guidance. When I finish a Short Rest, I regain all expended uses of my Flash of Genius, if I have Attunement to at least one magic item.",
             ]),
             action: [
                 ["reaction", " (Free Action)"]
