@@ -1,5 +1,5 @@
 var iFileName = "Spell Creatures.js";
-RequiredSheetVersion("24.1.0");
+RequiredSheetVersion("24.2.0");
 SourceList["PHB'24"] = {
 	name: "2024 Player's Handbook",
 	abbreviation: "PHB'24",
@@ -932,6 +932,56 @@ for (var i = 4; i <= 9; i++) {
             modifiers: ["max(oInt|oWis|oCha)-Str", i], // Replaces Str mod with Spellcasting mod for attack, adds spell level to damage
             abilitytodamage: true,
             description: "Attack with advantage; targets only the creature haunted by Haunt Creature"
+        }]
+    };
+}
+// EFA Spell Creatures (Homunculus Servant)
+for (var i = 1; i <= 9; i++) {
+    var homunculusHP = 5 + (i * 5);
+    
+    CreatureList["homunculus servant (lvl " + i + ")"] = {
+        name: "Homunculus Servant (lvl " + i + ")",
+        regExpSearch: new RegExp("^(?=.*homunculus)(?=.*servant)(?=.*" + i + ").*$", "i"),
+        source: [["EFA", 21]],
+        size: 5, // Tiny
+        type: "Construct",
+        alignment: "Neutral",
+        companion: "spell_creatures",
+        companionApply: "spell_creatures",
+        spell: "homunculus servant",
+        ac: 13,
+        hp: homunculusHP, // 5 + 5 per spell level
+        hd: [i, 4], // d4s equal to the spell's level
+        speed: "20 ft, Fly 30 ft",
+        scores: [4, 15, 12, 10, 10, 7],
+        immunities: "Poison",
+        condition_immunities: "Exhaustion, Poisoned",
+        senses: "Darkvision 60 ft",
+        passivePerception: 10,
+        languages: "Telepathy 1 mile (works only with you)",
+        challengeRating: "0",
+        proficiencyBonus: 0,
+        proficiencyBonusLinked: true,
+        attacksAction: 1,
+        traits: [{
+            name: "Evasion",
+            description: "If the homunculus is subjected to an effect that allows it to make a Dexterity saving throw to take only half damage, it instead takes no damage if it succeeds on the save and only half damage if it fails. It can't use this trait if it has the Incapacitated condition."
+        }, {
+            name: "Magic Bond",
+            description: "Add +" + i + " to any ability check or saving throw the homunculus makes."
+        }],
+        actions: [{
+            name: "Channel Magic (Reaction)",
+            description: "Trigger: I cast a spell that has a range of touch while the homunculus is within 120 ft of me. Response: The homunculus delivers the spell through its touch."
+        }],
+        attacks: [{
+            name: "Force Strike",
+            ability: 4, // Intelligence (+0) is used to perfectly hit the '0 + spell level' damage mod
+            damage: [1, 6, "force"],
+            range: "5 ft or 30 ft",
+            modifiers: ["max(oInt|oWis|oCha)-Int", i], // Replaces Int mod with Spellcasting mod for attack, adds spell level to damage
+            abilitytodamage: true,
+            description: ""
         }]
     };
 }
